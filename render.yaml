@@ -1,0 +1,41 @@
+# Render "Blueprint" for the GuardianPulse backend (free plan).
+# Render dashboard > New > Blueprint > pick the GitHub repo. Render reads this file and asks for the
+# values marked "sync: false" (secrets you paste in yourself).
+#
+# If this backend sits in a "backend/" folder of the repo, move this file to the repo root and keep
+# rootDir: backend. If the backend IS the repo root, delete the rootDir line.
+services:
+  - type: web
+    name: guardianpulse-backend
+    runtime: python
+    plan: free
+    region: singapore          # closest Render region to India
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DISPLAY_TIMEZONE
+        value: Asia/Kolkata
+      # Hosted PostgreSQL, e.g. Neon (free, does not expire). Paste the connection string;
+      # postgres:// and postgresql:// both work.
+      - key: DATABASE_URL
+        sync: false
+      # Ollama cannot run on Render's free plan (512 MB RAM), so replies are classified by the
+      # keyword rules. Alerts never depended on the model, so this is safe.
+      - key: LLM_ENABLED
+        value: "false"
+      - key: NOTIFY_DRY_RUN
+        value: "false"
+      # Whole Firebase service-account JSON pasted as one value (project id is read from it).
+      # Leave empty to keep FCM in dry-run.
+      - key: FCM_SERVICE_ACCOUNT_JSON
+        sync: false
+      # From @BotFather. Leave empty to keep Telegram in dry-run.
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_BOT_USERNAME
+        sync: false
