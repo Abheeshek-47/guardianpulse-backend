@@ -9,7 +9,8 @@ services:
     name: guardianpulse-backend
     runtime: python
     plan: free
-    region: singapore          # closest Render region to India
+    # region: singapore          # closest Render region to India
+    region: ohio          # closest Render region to India
     # rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
