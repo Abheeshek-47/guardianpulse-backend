@@ -8,6 +8,7 @@ Policy (per caregiver):
   * push to every phone of the caregiver that has registered an FCM token;
   * Telegram as well if the alert is urgent (two channels for safety), or if no push got through.
 """
+
 import json
 import logging
 import threading
